@@ -1,0 +1,62 @@
+.hero-visual {
+  perspective: 850px;
+  background:
+    radial-gradient(ellipse at 76% 76%, #3458ef 0%, transparent 56%),
+    radial-gradient(ellipse at 16% 10%, #283a9e, transparent 58%),
+    linear-gradient(125deg, #0e122b 30%, #172c8e);
+}
+
+.hero-visual::before {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#a5b6ff26 1px, transparent 1px), linear-gradient(90deg, #a5b6ff26 1px, transparent 1px);
+  background-size: 8% 10%;
+  mask-image: linear-gradient(140deg, #000, transparent 85%);
+  content: '';
+}
+
+.hero-orbit {
+  inset: 18% -14% 22% 12%;
+  transform: rotate(-29deg);
+  border: 1px solid #bac7ff66;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.4rem #859aff20, 0 0 0 2.8rem #859aff14;
+}
+
+.hero-window {
+  inset: 21% 17% 22% 12%;
+  transform: rotate(-10deg) skewY(3deg);
+}
+
+.hero-tile {
+  right: 11%;
+  bottom: 14%;
+  width: 22%;
+  transform: rotate(12deg);
+  background: linear-gradient(145deg, #a1b7ff, #4368ff 48%, #1e349f);
+  box-shadow: inset 0 1px 10px #f0f4ff63, 0 1rem 2.5rem #090f436e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-window {
+    animation: editor-reveal 760ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+
+  .hero-tile {
+    animation: tile-reveal 650ms cubic-bezier(.2, .75, .25, 1) 110ms both;
+  }
+}
+
+@keyframes editor-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) rotateX(24deg) rotateY(-22deg) rotate(-16deg) scale(.88);
+  }
+}
+
+@keyframes tile-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(.5rem, 1rem, -70px) rotateY(30deg) rotate(28deg) scale(.8);
+  }
+}

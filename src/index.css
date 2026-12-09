@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-canvas text-ink antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-cobalt; }
+}
+
+@layer components {
+  .site-container { @apply mx-auto w-full max-w-[82rem] px-5 sm:px-10 lg:px-16; }
+  .section-label { @apply text-sm font-semibold uppercase tracking-[0.14em] text-cobalt; }
+}
