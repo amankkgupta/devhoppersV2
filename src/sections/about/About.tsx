@@ -1,30 +1,56 @@
+import { Reveal } from '../../components/Reveal'
+import { about, team } from '../../content/company'
+
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="site-container grid items-center gap-10 py-16 sm:py-24 md:grid-cols-[1fr_0.85fr] lg:gap-20">
-      <div>
-        <p className="section-label mb-4">About DevHoppers</p>
-        <h2 id="about-title" className="max-w-[16ch] text-4xl font-semibold leading-[1.06] tracking-[-0.055em] sm:text-6xl">
-          Good software starts with <em className="font-display font-normal text-cobalt">a clear problem.</em>
-        </h2>
-        <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted">
-          <p>DevHoppers is a software services company. We build websites and mobile apps for the people you serve, and custom tools for the people who keep your business running.</p>
-          <p>That might mean giving customers a simpler way to reach you, replacing a workflow held together by spreadsheets, or building a first version of a new digital product.</p>
+    <section id="about" aria-labelledby="about-title" className="section-shell">
+      <div className="site-container grid gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
+        <div>
+          <Reveal>
+            <p className="section-eyebrow">{about.eyebrow}</p>
+            <h2 id="about-title" className="section-title max-w-[17ch]">
+              {about.title}{' '}
+              <em className="font-display font-normal text-cobalt">{about.accent}</em>
+            </h2>
+            <p className="section-copy">{about.description}</p>
+          </Reveal>
+
+          <div className="mt-7 space-y-5">
+            {about.blocks.map((block, index) => (
+              <Reveal key={block.title} delay={90 + index * 80} variant="left">
+                <div className="border-l border-white/10 pl-5">
+                  <h3 className="text-base font-semibold tracking-tight sm:text-lg">{block.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-base">{block.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
+
+        <Reveal delay={140} variant="right">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            {team.map((member, index) => (
+              <figure key={member.name} className={index === 1 ? 'sm:mt-10' : ''}>
+                <div className="group overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)]">
+                  <img
+                    src={member.image}
+                    alt={`${member.name}, ${member.role} at DevHoppers`}
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <figcaption className="mt-3">
+                  <p className="text-sm font-semibold">{member.name}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{member.role}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Reveal>
       </div>
-      <figure>
-        <img
-          src="/founder-640.jpg"
-          srcSet="/founder-640.jpg 640w, /founder-1200.jpg 1200w"
-          sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, 92vw"
-          width={640}
-          height={480}
-          alt="DevHoppers founder"
-          loading="lazy"
-          decoding="async"
-          className="h-auto w-full rounded-xl border border-line object-cover"
-        />
-        <figcaption className="mt-3 text-sm font-semibold text-muted">Founder, DevHoppers</figcaption>
-      </figure>
     </section>
   )
 }
