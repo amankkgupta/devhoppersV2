@@ -119,6 +119,10 @@
 }
 
 @media (max-width: 1023px) {
+  .hero-section.section-shell {
+    padding-block: calc(2 * var(--header-h));
+  }
+
   .hero-visual-frame {
     max-width: 23rem;
     grid-template-rows: auto auto auto;
@@ -175,15 +179,10 @@
     margin-block: clamp(-1.75rem, -6vw, -1.25rem);
   }
 
-  .hero-section.section-shell {
-    --hero-mobile-gap: clamp(2.5rem, 6svh, 3.5rem);
-    padding-block: var(--hero-mobile-gap);
-  }
-
   .hero-section > .site-container {
     flex: 1;
     align-content: space-evenly;
-    row-gap: var(--hero-mobile-gap);
+    row-gap: clamp(2.5rem, 6svh, 3.5rem);
   }
 
   .hero-title {
