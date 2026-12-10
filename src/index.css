@@ -469,7 +469,41 @@
   transform: none;
 }
 
+@keyframes rock-tilt {
+  0%,
+  50%,
+  100% {
+    transform: perspective(var(--rock-perspective, 280px)) translateY(0) rotateX(0);
+  }
+  25% {
+    transform: perspective(var(--rock-perspective, 280px))
+      translateY(calc(-7px * var(--rock-amplitude, 1))) rotateX(calc(18deg * var(--rock-amplitude, 1)));
+  }
+  75% {
+    transform: perspective(var(--rock-perspective, 280px))
+      translateY(calc(4px * var(--rock-amplitude, 1))) rotateX(calc(-16deg * var(--rock-amplitude, 1)));
+  }
+}
+
 /* Cards -------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal.is-visible .card-rock {
+    --rock-amplitude: 0.45;
+    --rock-perspective: 600px;
+    animation: rock-tilt 3.6s ease-in-out var(--rock-delay, 0ms) infinite;
+  }
+
+  .js .reveal.is-visible .card-rock:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .js .reveal.is-visible .card-rock:hover {
+    animation-play-state: paused;
+  }
+}
 
 .tilt-card {
   --rx: 0deg;
@@ -488,58 +522,46 @@
 
 /* Process ------------------------------------------------------------ */
 
-.process-rail {
-  position: relative;
-}
-
-.process-rail::before,
-.process-rail::after {
-  position: absolute;
-  left: 1.25rem;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 1px;
-  content: '';
-}
-
-.process-rail::before {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.process-rail::after {
-  background: linear-gradient(#3f5bea, #8b9bff);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 1150ms cubic-bezier(0.2, 0.75, 0.25, 1) 180ms;
-}
-
-.reveal.is-visible .process-rail::after {
-  transform: scaleY(1);
+.process-steps {
+  --process-node-size: 2.5rem;
+  --process-step-gap: 1.25rem;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--process-step-gap);
 }
 
 .process-step {
   position: relative;
-  min-height: 2.5rem;
-  padding-left: 4rem;
-  opacity: 0;
-  translate: 0 8px;
-  transition:
-    opacity 550ms ease var(--step-delay, 0ms),
-    translate 550ms ease var(--step-delay, 0ms);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.reveal.is-visible .process-step {
-  opacity: 1;
-  translate: 0 0;
+.process-step:not(:last-child)::before,
+.process-step:not(:last-child)::after {
+  position: absolute;
+  top: calc(50% + var(--process-node-size) / 2 - 1px);
+  left: calc(var(--process-node-size) / 2 - 1px);
+  width: 2px;
+  height: calc(100% + var(--process-step-gap) - var(--process-node-size) + 2px);
+  content: '';
+}
+
+.process-step:not(:last-child)::before {
+  background: rgba(139, 155, 255, 0.24);
+}
+
+.process-step:not(:last-child)::after {
+  background: #8b9bff;
 }
 
 .process-node {
-  position: absolute;
-  left: 0;
-  top: -0.15rem;
+  position: relative;
+  z-index: 1;
   display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--process-node-size);
+  height: var(--process-node-size);
+  flex: none;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
@@ -548,6 +570,59 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.62rem;
   font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .process-step::after {
+    scale: 1 0;
+    transform-origin: top;
+    transition: scale 300ms ease var(--step-delay, 0ms);
+  }
+
+  .js .process-step-label {
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity 550ms ease var(--step-delay, 0ms),
+      translate 550ms ease var(--step-delay, 0ms);
+  }
+
+  .js .reveal.is-visible .process-step::after {
+    scale: 1;
+  }
+
+  .js .reveal.is-visible .process-step-label {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-steps {
+    --process-step-gap: 1rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .process-step {
+    flex-direction: column;
+    gap: 0.625rem;
+    text-align: center;
+  }
+
+  .process-step:not(:last-child)::before,
+  .process-step:not(:last-child)::after {
+    top: calc(var(--process-node-size) / 2 - 1px);
+    left: calc(50% + var(--process-node-size) / 2 - 1px);
+    width: calc(100% + var(--process-step-gap) - var(--process-node-size) + 2px);
+    height: 2px;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .process-step::after {
+    scale: 0 1;
+    transform-origin: left;
+  }
 }
 
 /* Contact ------------------------------------------------------------ */
@@ -633,40 +708,6 @@
   color: #eef1fa;
 }
 
-/* Responsive process rail ------------------------------------------- */
-
-@media (min-width: 1024px) {
-  .process-rail::before,
-  .process-rail::after {
-    left: 0;
-    right: 0;
-    top: 1.25rem;
-    bottom: auto;
-    width: auto;
-    height: 1px;
-  }
-
-  .process-rail::after {
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-
-  .reveal.is-visible .process-rail::after {
-    transform: scaleX(1);
-  }
-
-  .process-step {
-    padding-left: 0;
-    text-align: center;
-  }
-
-  .process-node {
-    position: relative;
-    top: 0;
-    margin: 0 auto;
-  }
-}
-
 /* Motion ------------------------------------------------------------- */
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
@@ -723,16 +764,6 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .process-step {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-
-  .process-rail::after {
-    transform: none !important;
   }
 
   .tilt-card {

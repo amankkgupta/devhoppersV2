@@ -1,20 +1,28 @@
+const whatsappNumber = '+91 8581832737'
+
 export const company = {
   name: 'DevHoppers',
-  email: 'support@devhoppers.com',
+  email: 'contact@devhoppers.com',
+  whatsapp: { number: whatsappNumber, href: `https://wa.me/${whatsappNumber.replace(/\D/g, '')}` },
   tagline: 'Hop into smart solutions',
   description:
     'DevHoppers is a software company building websites, mobile apps, custom software, and digital products for modern businesses.',
-  location: 'Remote-first team',
-  focus: 'Apps, Websites, Softwares',
+  location: 'Remote',
+  socials: [
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/devhoppers/' },
+    { name: 'Instagram', href: 'https://www.instagram.com/devhoppers.com/' },
+    { name: 'Facebook', href: null },
+    { name: 'X', href: null },
+  ] as const,
 }
 
 export const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
+  { label: 'How we work', href: '#process' },
   { label: 'Products', href: '#products' },
-  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '#about' },
 ]
 
 export const hero = {
@@ -29,51 +37,44 @@ export const hero = {
 
 export const servicesIntro = {
   eyebrow: 'Services',
-  title: 'Design it. Build it.',
-  accent: 'Ship it.',
-  description:
-    'Design, engineering, and deployment under one roof — no handoff gap between the idea and the live product.',
+  title: 'End-to-end',
+  accent: 'software solutions',
+  description: 'We design, build, launch, and maintain websites, mobile apps, and custom software.',
 }
 
 export const services = [
   {
     name: 'Website Development',
-    description:
-      'Fast, responsive marketing and SaaS sites built to load quickly, rank well, and turn visitors into enquiries.',
+    description: 'Fast, responsive websites for marketing and SaaS.',
   },
   {
     name: 'Mobile App Development',
-    description:
-      'Flutter apps for Android and iOS with one codebase, native-feeling navigation, and release-ready polish.',
+    description: 'Flutter apps for iOS and Android from one codebase.',
   },
   {
     name: 'Custom Software',
-    description:
-      'Dashboards, CRMs, and internal tools shaped around how your team actually works.',
+    description: 'Dashboards, CRMs, and internal tools built around your workflows.',
   },
   {
     name: 'API & Backend Systems',
-    description:
-      'Secure APIs, authentication, databases, and integrations that stay reliable as you grow.',
+    description: 'Secure APIs, authentication, databases, and integrations.',
   },
   {
     name: 'Deployment & DevOps',
-    description:
-      'CI/CD, cloud hosting, monitoring, and performance tuning so every release is predictable.',
+    description: 'CI/CD, cloud hosting, monitoring, and performance tuning.',
   },
   {
     name: 'Maintenance & Scaling',
-    description:
-      'Ongoing support, upgrades, and tuning that keep the product healthy long after launch.',
+    description: 'Ongoing support, upgrades, and performance improvements.',
   },
 ]
 
 export const processIntro = {
-  eyebrow: 'Process',
-  title: 'Clear steps.',
-  accent: 'No black boxes.',
+  eyebrow: 'How we work',
+  title: 'From idea to',
+  accent: 'launch',
   description:
-    'Six focused steps, one accountable team, and a clear view of what is being built and why.',
+    'We take your idea through design, development, testing, and launch, then support it as it grows.',
 }
 
 export const processSteps = ['Idea', 'Design', 'Development', 'Testing', 'Deployment', 'Support']
@@ -87,50 +88,49 @@ export const principles = [
 
 export const productsIntro = {
   eyebrow: 'Products',
-  title: 'Built by us.',
-  accent: 'Kept by us.',
+  title: 'What we’ve',
+  accent: 'built',
   description:
-    'Doorsy and Image Utils are ours end to end — designed, developed, and shipped by the same team.',
+    'We took our own ideas from concept to launch and reached thousands of customers. Now it’s your turn.',
 }
 
 export const products = [
   {
     name: 'Doorsy',
-    summary:
-      'Doorsy is a service platform where users can fill online forms, apply for government schemes, and access common cyber cafe services through a simpler and more organized digital experience.',
+    summary: 'Fill out online forms, apply for government schemes, and access common cyber café services.',
     image: '/products/doorsy.png',
     href: 'https://play.google.com/store/apps/details?id=com.devhoppers.doorsy',
   },
   {
     name: 'Image Utils',
-    summary:
-      'Image Utils is a utility app that helps users compress images, convert images to PDF and other formats, and handle common editing tasks like resize and crop quickly in one place.',
+    summary: 'Compress, resize, crop, and convert images, including to PDF.',
     image: '/products/image-utils.jpg',
     href: 'https://play.google.com/store/apps/details?id=com.devhoppers.imageutils',
   },
 ]
 
+const founder = { name: 'Aman Gupta', role: 'Founder & CEO', image: '/team/aman-gupta.jpg' }
+
 export const team = [
-  { name: 'Aman Gupta', role: 'Founder', image: '/team/aman-gupta.jpg' },
-  { name: 'Ajaz Ahmed', role: 'Co-Founder', image: '/team/ajaz-ahmed.jpg' },
+  founder,
+  { name: 'Ajaz Ahmed', role: 'Co-Founder & CMO', image: '/team/ajaz-ahmed.jpg' },
 ]
 
 export const about = {
   eyebrow: 'About',
-  title: 'Small team.',
-  accent: 'Full ownership.',
+  title: 'The team',
+  accent: 'behind the build',
   description:
-    'We stay close to the work, from the first conversation to the code that runs in production.',
-  blocks: [
-    {
-      title: 'Software services from idea to launch',
-      body: 'DevHoppers helps businesses move from concept to a real product with website development, mobile app development, and custom software services built with clarity, speed, and strong execution.',
-    },
-    {
-      title: 'Built with a product mindset',
-      body: 'By building products like Doorsy, Image Utils, and Bhagwat Puran Audiobook, we stay grounded in usability, iteration, and what it takes to create software people actually use.',
-    },
-  ],
+    'We’re a remote-first team that builds software around your customers’ needs and keeps improving it after launch to help your business grow.',
+  ceoMessage: {
+    title: 'From the CEO’s desk',
+    author: founder,
+    opening: 'At DevHoppers, we start by understanding what your customers need and where you want your business to go. We',
+    processLink: { label: 'design, build, and test', href: '#process' },
+    closing:
+      'around those needs, then keep improving the product after launch. Our goal is to give your customers a product they’ll want to return to and give your business the tools to grow many times over. If that’s what you’re aiming for, let’s build it together.',
+    contactLink: { label: 'Build with us', href: '#contact' },
+  },
 }
 
 export const contact = {

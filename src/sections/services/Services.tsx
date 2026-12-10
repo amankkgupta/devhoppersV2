@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import type { CSSProperties, ReactElement } from 'react'
 import { Reveal } from '../../components/Reveal'
 import { usePointerTilt } from '../../hooks/usePointerTilt'
 import { services, servicesIntro } from '../../content/company'
@@ -73,22 +73,27 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
     <li>
       <Reveal delay={index * 60} className="h-full">
         <div
-          ref={tilt.ref}
-          onPointerMove={tilt.onPointerMove}
-          onPointerLeave={tilt.onPointerLeave}
-          className="tilt-card group relative flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.04] p-5 transition-colors duration-300 hover:border-cobalt/40 hover:bg-white/[0.06] sm:p-6"
+          className="card-rock h-full"
+          style={{ '--rock-delay': `${-600 * index}ms` } as CSSProperties}
         >
-          <span className="absolute right-5 top-5 font-mono text-[0.66rem] font-semibold tracking-[0.12em] text-ink/50">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span
-            aria-hidden="true"
-            className="inline-grid size-9 place-items-center rounded-lg bg-cobalt/10 text-cobalt transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+          <div
+            ref={tilt.ref}
+            onPointerMove={tilt.onPointerMove}
+            onPointerLeave={tilt.onPointerLeave}
+            className="tilt-card group relative flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.04] p-4 transition-colors duration-300 hover:border-cobalt/40 hover:bg-white/[0.06] sm:p-5"
           >
-            <ServiceIcon name={service.name} />
-          </span>
-          <h3 className="mt-3 text-lg font-semibold tracking-tight">{service.name}</h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">{service.description}</p>
+            <span className="absolute right-4 top-4 font-mono text-[0.66rem] font-semibold tracking-[0.12em] text-ink/50 sm:right-5 sm:top-5">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span
+              aria-hidden="true"
+              className="inline-grid size-9 place-items-center rounded-lg bg-cobalt/10 text-cobalt transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+            >
+              <ServiceIcon name={service.name} />
+            </span>
+            <h3 className="mt-2 text-lg font-semibold leading-snug tracking-tight">{service.name}</h3>
+            <p className="mt-1 text-sm leading-snug text-muted">{service.description}</p>
+          </div>
         </div>
       </Reveal>
     </li>

@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { company, navigation } from '../content/company'
+import { SocialLinks } from './SocialLinks'
 
 const currentYear = new Date().getFullYear()
 
@@ -172,12 +173,18 @@ export function Footer() {
                 {company.email}
               </a>
             </li>
-            <li>{company.location}</li>
-            <li>{company.focus}</li>
+            <li>
+              <a href={company.whatsapp.href} target="_blank" rel="noopener noreferrer" className="footer-link font-semibold text-ink">
+                WhatsApp {company.whatsapp.number}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>Location- {company.location}</li>
           </ul>
+          <SocialLinks className="mt-4" />
         </div>
       </div>
-      <div className="site-container flex flex-wrap items-center justify-between gap-2 border-t border-white/10 py-5 text-xs text-muted">
+      <div className="site-container flex flex-col items-center gap-2 border-t border-white/10 py-5 text-center text-xs text-muted md:flex-row md:flex-wrap md:justify-between md:text-left">
         <p>© {currentYear} {company.name}. All rights reserved.</p>
         <p>Built with care by DevHoppers.</p>
       </div>

@@ -39,7 +39,7 @@
 .hero-tag {
   position: absolute;
   z-index: 3;
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   border: 1px solid rgba(255, 255, 255, 0.26);
@@ -51,6 +51,7 @@
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
+  white-space: nowrap;
   backdrop-filter: blur(8px);
 }
 
@@ -64,23 +65,76 @@
 }
 
 .hero-title {
+  display: grid;
+  row-gap: 0.14em;
   font-size: clamp(2.35rem, 6vw, 4.9rem);
   font-weight: 600;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -0.055em;
 }
 
-.hero-title em {
-  display: block;
+.hero-title-lead {
+  font-size: 1.2em;
+  font-weight: 800;
+  letter-spacing: -0.065em;
 }
 
-@media (min-width: 640px) {
+@media (max-width: 767px) {
+  .hero-section.section-shell {
+    --hero-mobile-gap: clamp(2.5rem, 6svh, 3.5rem);
+    padding-block: var(--hero-mobile-gap);
+  }
+
+  .hero-section > .site-container {
+    flex: 1;
+    align-content: space-evenly;
+    row-gap: var(--hero-mobile-gap);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  .hero-artwork {
+    width: min(74vw, 17rem);
+    max-width: 100%;
+    justify-self: center;
+  }
+
+  .hero-actions a {
+    font-size: 1rem;
+  }
+
+  .hero-actions .btn-primary {
+    padding-inline: 1.125rem;
+  }
+
   .hero-tag {
-    display: inline-flex;
+    gap: 0.35rem;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .js .reveal.is-visible .hero-title-character {
+    --character-start: calc(var(--character-index) * 0.95%);
+    --character-visible: calc(var(--character-start) + 1.5%);
+    /* Stagger the reveal while keeping the hold and reset in sync. */
+    animation: hero-character-loop 4.5s
+      linear(0 0% var(--character-start), 1 var(--character-visible) 85%, 0 90% 100%)
+      120ms infinite both;
+  }
+
+  .js .reveal.is-visible .hero-cta-tilt {
+    animation: rock-tilt 3.6s ease-in-out 900ms infinite;
+  }
+
+  .js .reveal.is-visible .hero-cta-tilt:is(:hover, :focus-within) {
+    animation-play-state: paused;
+  }
+
   .hero-poster-mark {
     animation: poster-pulse 2200ms ease-in-out infinite;
   }
@@ -95,6 +149,15 @@
 
   .hero-tag:nth-of-type(3) {
     animation-delay: -4.4s;
+  }
+}
+
+@keyframes hero-character-loop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
