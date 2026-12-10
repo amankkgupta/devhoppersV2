@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
-import { Reveal } from '../../components/Reveal'
-import { principles, processIntro, processSteps } from '../../content/company'
+import { principles, processIntro, processSteps } from '../content/company'
+import { Reveal } from './Reveal'
+import { SectionHeading } from './SectionHeading'
 
 export function Process() {
   return (
@@ -11,12 +12,7 @@ export function Process() {
       />
       <div className="site-container relative">
         <Reveal>
-          <p className="section-eyebrow">{processIntro.eyebrow}</p>
-          <h2 id="process-title" className="section-title max-w-[18ch]">
-            {processIntro.title}{' '}
-            <em className="font-display font-normal text-cobalt">{processIntro.accent}</em>
-          </h2>
-          <p className="section-copy">{processIntro.description}</p>
+          <SectionHeading titleId="process-title" titleClassName="max-w-[18ch]" intro={processIntro} />
         </Reveal>
 
         <Reveal delay={80} className="mt-8">

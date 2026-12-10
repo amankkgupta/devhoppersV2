@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { testimonials } from '../../content/company'
-import { prefersReducedMotion } from '../../lib/motion'
+import { testimonials } from '../content/company'
+import { prefersReducedMotion } from '../lib/motion'
+import { SectionHeading } from './SectionHeading'
 
-const { eyebrow, title, accent, description, quotes } = testimonials
+const { quotes } = testimonials
 const preview = import.meta.env.DEV && quotes.length === 0
 const cards = preview ? [null, null, null] : quotes
 const trackId = 'testimonial-quotes'
@@ -77,12 +78,7 @@ export function Testimonials() {
   return (
     <section id="testimonials" aria-labelledby="testimonials-title" className="border-y border-white/10 bg-white/[0.015] py-10 sm:py-14">
       <div className="site-container">
-        <p className="section-eyebrow">{eyebrow}</p>
-        <h2 id="testimonials-title" className="section-title">
-          {title}{' '}
-          <em className="font-display font-normal text-cobalt">{accent}</em>
-        </h2>
-        <p className="section-copy">{description}</p>
+        <SectionHeading titleId="testimonials-title" intro={testimonials} />
 
         <div className="mt-6">
           {canScroll && (

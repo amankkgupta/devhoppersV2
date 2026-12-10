@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { hero } from '../../content/company'
-import { supportsWebGL } from '../../lib/motion'
-import { Reveal } from '../../components/Reveal'
+import { hero } from '../content/company'
+import { supportsWebGL } from '../lib/motion'
+import { Reveal } from './Reveal'
 import './hero.css'
 
 const HeroScene = lazy(() => import('./HeroScene'))

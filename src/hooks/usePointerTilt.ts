@@ -1,8 +1,7 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { prefersReducedMotion } from '../lib/motion'
 
-export function usePointerTilt<T extends HTMLElement>(maxTilt = 6) {
-  const ref = useRef<T | null>(null)
+export function usePointerTilt<T extends HTMLElement>(maxTilt: number) {
   const frame = useRef<number | null>(null)
 
   useEffect(() => {
@@ -21,21 +20,21 @@ export function usePointerTilt<T extends HTMLElement>(maxTilt = 6) {
 
     if (frame.current !== null) cancelAnimationFrame(frame.current)
     frame.current = requestAnimationFrame(() => {
+      frame.current = null
       node.style.setProperty('--rx', `${(-y * maxTilt).toFixed(2)}deg`)
       node.style.setProperty('--ry', `${(x * maxTilt).toFixed(2)}deg`)
-      node.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(1)}%`)
-      node.style.setProperty('--my', `${((y + 0.5) * 100).toFixed(1)}%`)
     })
   }
 
   const onPointerLeave = (event: ReactPointerEvent<T>) => {
     const node = event.currentTarget
-    if (frame.current !== null) cancelAnimationFrame(frame.current)
+    if (frame.current !== null) {
+      cancelAnimationFrame(frame.current)
+      frame.current = null
+    }
     node.style.setProperty('--rx', '0deg')
     node.style.setProperty('--ry', '0deg')
-    node.style.setProperty('--mx', '50%')
-    node.style.setProperty('--my', '50%')
   }
 
-  return { ref, onPointerMove, onPointerLeave }
+  return { onPointerMove, onPointerLeave }
 }

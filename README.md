@@ -11,4 +11,4 @@ npm run dev
 
 Run `npm run build` to type-check and generate `dist/`. Use `npm run preview` to check the production build locally.
 
-Page sections live in `src/sections/`. Shared navigation lives in `src/components/`. Company facts, services, products, team, and contact details live in `src/content/company.ts`.
+The home page is assembled in `src/pages/HomePage.tsx`. Page sections and shared UI live in `src/components/`. Company facts, services, products, team, and contact details live in `src/content/company.ts`.

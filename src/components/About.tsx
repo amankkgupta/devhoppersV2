@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
-import { Reveal } from '../../components/Reveal'
-import { about, team } from '../../content/company'
+import { about, team } from '../content/company'
+import { Reveal } from './Reveal'
+import { SectionHeading } from './SectionHeading'
 
 export function About() {
   const { ceoMessage } = about
@@ -10,12 +11,7 @@ export function About() {
       <div className="site-container grid gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
         <div>
           <Reveal>
-            <p className="section-eyebrow">{about.eyebrow}</p>
-            <h2 id="about-title" className="section-title max-w-[17ch]">
-              {about.title}{' '}
-              <em className="font-display font-normal text-cobalt">{about.accent}</em>
-            </h2>
-            <p className="section-copy">{about.description}</p>
+            <SectionHeading titleId="about-title" titleClassName="max-w-[17ch]" intro={about} />
           </Reveal>
 
           <Reveal delay={90} variant="left" className="mt-7">

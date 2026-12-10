@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { Reveal } from '../../components/Reveal'
-import { SocialLinks } from '../../components/SocialLinks'
-import { company, contact } from '../../content/company'
+import { company, contact } from '../content/company'
+import { Reveal } from './Reveal'
+import { SocialLinks } from './SocialLinks'
 
 function EmailIcon() {
   return (

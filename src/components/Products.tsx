@@ -1,22 +1,22 @@
 import type { CSSProperties } from 'react'
-import { Reveal } from '../../components/Reveal'
-import { usePointerTilt } from '../../hooks/usePointerTilt'
-import { products, productsIntro } from '../../content/company'
+import { products, productsIntro } from '../content/company'
+import { usePointerTilt } from '../hooks/usePointerTilt'
+import { Reveal } from './Reveal'
+import { SectionHeading } from './SectionHeading'
 
 type Product = (typeof products)[number]
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
-  const tilt = usePointerTilt<HTMLDivElement>(5)
+  const tilt = usePointerTilt<HTMLElement>(5)
 
   return (
     <li>
-      <Reveal delay={index * 80} className="h-full" variant="up">
+      <Reveal delay={index * 80} className="h-full">
         <div
           className="card-rock h-full"
           style={{ '--rock-delay': `${-600 * index}ms` } as CSSProperties}
         >
           <article
-            ref={tilt.ref}
             onPointerMove={tilt.onPointerMove}
             onPointerLeave={tilt.onPointerLeave}
             className="tilt-card group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-4 transition-colors duration-300 hover:border-cobalt/40 sm:p-5"
@@ -75,12 +75,7 @@ export function Products() {
 
       <div className="site-container relative">
         <Reveal>
-          <p className="section-eyebrow">{productsIntro.eyebrow}</p>
-          <h2 id="products-title" className="section-title max-w-[18ch]">
-            {productsIntro.title}{' '}
-            <em className="font-display font-normal text-cobalt">{productsIntro.accent}</em>
-          </h2>
-          <p className="section-copy">{productsIntro.description}</p>
+          <SectionHeading titleId="products-title" titleClassName="max-w-[18ch]" intro={productsIntro} />
         </Reveal>
 
         <ul className="mt-6 grid gap-3 lg:grid-cols-2 lg:gap-4">

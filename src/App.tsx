@@ -1,11 +1,5 @@
 import { Header, Footer } from './components/SiteChrome'
-import { Hero } from './sections/hero/Hero'
-import { Services } from './sections/services/Services'
-import { About } from './sections/about/About'
-import { Testimonials } from './sections/testimonials/Testimonials'
-import { Process } from './sections/process/Process'
-import { Products } from './sections/products/Products'
-import { Contact } from './sections/contact/Contact'
+import { HomePage } from './pages/HomePage'
 
 export default function App() {
   return (
@@ -23,15 +17,7 @@ export default function App() {
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <Services />
-        <About />
-        <Testimonials />
-        <Process />
-        <Products />
-        <Contact />
-      </main>
+      <HomePage />
       <Footer />
     </>
   )
