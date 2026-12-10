@@ -36,32 +36,122 @@
   display: block;
 }
 
-.hero-tag {
-  position: absolute;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 999px;
-  background: rgba(13, 20, 52, 0.55);
-  padding: 0.35rem 0.7rem;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  backdrop-filter: blur(8px);
+.hero-visual-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.hero-tag::before {
-  width: 0.28rem;
-  height: 0.28rem;
-  border-radius: 999px;
-  background: #93a8ff;
-  box-shadow: 0 0 8px #93a8ff;
-  content: '';
+.hero-stats {
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.55rem;
+  padding-inline: 0.35rem;
+  pointer-events: none;
+}
+
+.hero-stat {
+  display: grid;
+  place-self: start;
+  gap: 0.2rem;
+  min-width: 0;
+  margin-block-start: var(--stat-offset);
+  margin-inline-start: var(--stat-inset);
+  border: 1px solid rgb(139 155 255 / 0.35);
+  border-radius: var(--stat-radius);
+  background: #101737;
+  padding: 0.6rem clamp(0.65rem, 1.4vw, 1rem);
+  box-shadow: 0 12px 28px -18px rgb(0 0 0 / 0.85);
+  rotate: var(--stat-angle);
+  pointer-events: auto;
+}
+
+.hero-stat:nth-child(even) {
+  justify-self: end;
+  margin-inline: 0 var(--stat-inset);
+}
+
+.hero-stat:nth-child(n + 3) {
+  align-self: end;
+  margin-block: 0 var(--stat-offset);
+}
+
+.hero-stat:nth-child(1) {
+  --stat-inset: 0.3rem;
+  --stat-offset: 0.25rem;
+  --stat-radius: 1.1rem 0.7rem 1.1rem 0.7rem;
+  --stat-angle: -6deg;
+}
+
+.hero-stat:nth-child(2) {
+  --stat-inset: clamp(0.8rem, 2.6vw, 2.1rem);
+  --stat-offset: clamp(1.1rem, 2.8vw, 2.25rem);
+  --stat-radius: 1.4rem;
+  --stat-angle: 7deg;
+}
+
+.hero-stat:nth-child(3) {
+  --stat-inset: clamp(0.7rem, 3.2vw, 2.6rem);
+  --stat-offset: clamp(1.25rem, 2.7vw, 2.15rem);
+  --stat-radius: 0.8rem 1.25rem 0.9rem 1.25rem;
+  --stat-angle: 4deg;
+}
+
+.hero-stat:nth-child(4) {
+  --stat-inset: 0.3rem;
+  --stat-offset: 0.15rem;
+  --stat-radius: 1.3rem 1.3rem 0.65rem 1.3rem;
+  --stat-angle: -4deg;
+}
+
+.hero-stat-value {
+  color: #c7d0ff;
+  font-size: clamp(1.45rem, 3.6vw, 2rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.hero-stat-label {
+  color: #eef1fa;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 1023px) {
+  .hero-visual-frame {
+    max-width: 23rem;
+    grid-template-rows: auto auto auto;
+    margin-inline: auto;
+  }
+
+  .hero-visual-frame > .hero-visual {
+    grid-area: 2 / 1;
+    width: min(100%, 74vw, 17rem);
+    justify-self: center;
+  }
+
+  .hero-stats {
+    grid-area: 1 / 1 / 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .hero-stat:nth-child(n + 3) {
+    grid-row: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-visual-frame > .hero-visual,
+  .hero-stats {
+    grid-area: 1 / 1;
+  }
+
+  .hero-stats {
+    grid-template-rows: 1fr 1fr;
+    padding-block: 0.25rem;
+  }
 }
 
 .hero-title {
@@ -80,6 +170,11 @@
 }
 
 @media (max-width: 767px) {
+  .hero-visual-frame > .hero-visual {
+    /* Tuck the canvas edges into the stat rows to bring the cards closer. */
+    margin-block: clamp(-1.75rem, -6vw, -1.25rem);
+  }
+
   .hero-section.section-shell {
     --hero-mobile-gap: clamp(2.5rem, 6svh, 3.5rem);
     padding-block: var(--hero-mobile-gap);
@@ -95,25 +190,12 @@
     font-size: clamp(2.5rem, 11vw, 3.5rem);
   }
 
-  .hero-artwork {
-    width: min(74vw, 17rem);
-    max-width: 100%;
-    justify-self: center;
-  }
-
   .hero-actions a {
     font-size: 1rem;
   }
 
   .hero-actions .btn-primary {
     padding-inline: 1.125rem;
-  }
-
-  .hero-tag {
-    gap: 0.35rem;
-    padding: 0.3rem 0.55rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
   }
 }
 
@@ -138,18 +220,6 @@
   .hero-poster-mark {
     animation: poster-pulse 2200ms ease-in-out infinite;
   }
-
-  .hero-tag {
-    animation: tag-float 7s ease-in-out infinite;
-  }
-
-  .hero-tag:nth-of-type(2) {
-    animation-delay: -2.2s;
-  }
-
-  .hero-tag:nth-of-type(3) {
-    animation-delay: -4.4s;
-  }
 }
 
 @keyframes hero-character-loop {
@@ -170,16 +240,6 @@
   50% {
     transform: scale(1.12) rotate(6deg);
     opacity: 1;
-  }
-}
-
-@keyframes tag-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -6px;
   }
 }
 

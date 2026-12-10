@@ -14,13 +14,12 @@ export function Reveal({ children, delay = 0, className = '', variant = 'up' }: 
   const { ref, inView } = useInView<HTMLDivElement>()
   const style = { '--reveal-delay': `${delay}ms` } as CSSProperties
 
+  // Keep the observed wrapper stationary while its contents animate.
   return (
-    <div
-      ref={ref}
-      className={`reveal reveal--${variant} ${inView ? 'is-visible' : ''} ${className}`.trim()}
-      style={style}
-    >
-      {children}
+    <div ref={ref} className={className}>
+      <div className={`reveal reveal--${variant} h-full${inView ? ' is-visible' : ''}`} style={style}>
+        {children}
+      </div>
     </div>
   )
 }

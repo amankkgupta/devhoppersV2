@@ -33,6 +33,12 @@ export const hero = {
     "Bring the rough sketch. We'll shape the product, write the code, and ship it.",
   primaryCta: { label: "Let's discuss", href: '#contact' },
   secondaryCta: { label: 'Explore services', href: '#services' },
+  stats: [
+    { value: '13+', label: 'Clients' },
+    { value: '14+', label: 'Apps' },
+    { value: '20+', label: 'Websites' },
+    { value: '1 lakh+', label: 'Customers served' },
+  ],
 }
 
 export const servicesIntro = {
@@ -131,6 +137,42 @@ export const about = {
       'around those needs, then keep improving the product after launch. Our goal is to give your customers a product they’ll want to return to and give your business the tools to grow many times over. If that’s what you’re aiming for, let’s build it together.',
     contactLink: { label: 'Build with us', href: '#contact' },
   },
+}
+
+type TestimonialQuote = { message: string; name: string; company: string }
+
+export const testimonials = {
+  eyebrow: 'Testimonials',
+  title: 'What clients say',
+  accent: 'about us',
+  description: 'Feedback on what it’s like to plan, build, and launch with DevHoppers.',
+  quotes: [
+    {
+      name: 'Rahul Sharma',
+      company: 'Nexora Solutions',
+      message: 'The team understood our requirements perfectly and delivered a fast, responsive website. Their attention to detail and communication throughout the project were excellent.',
+    },
+    {
+      name: 'Priya Mehta',
+      company: 'UrbanNest',
+      message: 'Devhoppers turned our idea into a functional and user-friendly mobile application. The entire development process was smooth and well-organized.',
+    },
+    {
+      name: 'Aditya Verma',
+      company: 'ScaleBridge Technologies',
+      message: 'We were impressed by their technical expertise and problem-solving approach. They delivered a reliable solution tailored to our business needs.',
+    },
+    {
+      name: 'Neha Agarwal',
+      company: 'BloomCart',
+      message: 'From initial planning to final deployment, the team was professional, responsive, and committed to quality. We would definitely work with them again.',
+    },
+    {
+      name: 'Rohan Kapoor',
+      company: 'Vertex Digital',
+      message: 'Devhoppers helped us streamline our business operations with custom software. Their ability to understand complex requirements and deliver practical solutions really stood out.',
+    },
+  ] satisfies TestimonialQuote[],
 }
 
 export const contact = {

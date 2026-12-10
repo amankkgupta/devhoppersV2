@@ -31,8 +31,14 @@ function HeroVisual() {
 
     const update = () => {
       const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+      const canRender =
+        !motionQuery.matches &&
+        !connection?.saveData &&
+        typeof IntersectionObserver !== 'undefined' &&
+        supportsWebGL()
 
-      setCanRenderScene(supportsWebGL() && !motionQuery.matches && !connection?.saveData)
+      setCanRenderScene(canRender)
+      if (!canRender) setSceneReady(false)
     }
 
     update()
@@ -87,12 +93,6 @@ function HeroVisual() {
           </Suspense>
         </SceneBoundary>
       ) : null}
-
-      <span className="hero-tag left-0 top-0 md:left-[8%] md:top-[10%]">Websites</span>
-      <span className="hero-tag right-0 top-0 md:right-[6%] md:top-[24%]">Mobile apps</span>
-      <span className="hero-tag bottom-0 left-1/2 -translate-x-1/2 md:bottom-[10%] md:left-[10%] md:translate-x-0">
-        Custom software
-      </span>
     </div>
   )
 }
@@ -144,7 +144,17 @@ export function Hero() {
         </div>
 
         <Reveal delay={130} variant="scale" className="hero-artwork lg:pl-2">
-          <HeroVisual />
+          <div className="hero-visual-frame">
+            <HeroVisual />
+            <ul aria-label="DevHoppers in numbers" className="hero-stats" role="list">
+              {hero.stats.map(({ value, label }) => (
+                <li key={label} className="hero-stat">
+                  <span className="hero-stat-value">{value}</span>
+                  <span className="hero-stat-label">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </div>
     </section>

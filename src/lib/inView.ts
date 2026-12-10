@@ -1,33 +1,27 @@
-type RevealCallback = () => void
+type InViewCallback = (inView: boolean) => void
 
-const callbacks = new WeakMap<Element, RevealCallback>()
+const callbacks = new WeakMap<Element, InViewCallback>()
 let observer: IntersectionObserver | null = null
 
 function getObserver() {
   if (typeof IntersectionObserver === 'undefined') return null
 
   if (!observer) {
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          callbacks.get(entry.target)?.()
-          callbacks.delete(entry.target)
-          observer?.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    )
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        callbacks.get(entry.target)?.(entry.isIntersecting)
+      }
+    })
   }
 
   return observer
 }
 
-export function observeOnce(node: Element, callback: RevealCallback) {
+export function observeInView(node: Element, callback: InViewCallback) {
   const instance = getObserver()
 
   if (!instance) {
-    callback()
+    callback(true)
     return () => {}
   }
 
