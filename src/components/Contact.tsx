@@ -12,22 +12,6 @@ function EmailIcon() {
   )
 }
 
-const contactMethods = [
-  { label: 'Email', value: company.email, href: `mailto:${company.email}`, icon: <EmailIcon /> },
-  {
-    label: 'WhatsApp',
-    value: company.whatsapp.number,
-    href: company.whatsapp.href,
-    opensInNewTab: true,
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
-        <path d="M8 19.7a8.5 8.5 0 1 0-3.7-3.9L3 21l5-1.3Z" />
-        <path d="M8.7 7.8c-.7.4-1 1.2-.8 2 .7 2.8 3.5 5.4 6.3 6 .9.2 1.6-.2 2-1l.3-.8-2.6-1.3-.8 1a6 6 0 0 1-3.1-3l.8-.8-1.2-2.5-.9.4Z" />
-      </svg>
-    ),
-  },
-]
-
 export function Contact() {
   const [status, setStatus] = useState('')
 
@@ -75,29 +59,20 @@ export function Contact() {
                 </h2>
                 <p className="mt-4 max-w-xl leading-relaxed text-blue-100">{contact.description}</p>
 
-                <ul className="mt-5 space-y-2">
-                  {contactMethods.map(({ label, value, href, icon, opensInNewTab }) => (
-                    <li key={label}>
-                      <a
-                        href={href}
-                        target={opensInNewTab ? '_blank' : undefined}
-                        rel={opensInNewTab ? 'noopener noreferrer' : undefined}
-                        className="group flex min-h-11 w-fit max-w-full items-center gap-3 rounded-lg"
-                      >
-                        <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/10 text-blue-100 transition-colors group-hover:bg-white/20">
-                          {icon}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-xs text-blue-100">{label}</span>
-                          <span className="block break-words text-sm font-semibold text-white underline decoration-white/35 underline-offset-4 group-hover:decoration-white">
-                            {value}
-                          </span>
-                        </span>
-                        {opensInNewTab && <span className="sr-only"> (opens in a new tab)</span>}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <a
+                  href={`mailto:${company.email}`}
+                  className="group mt-5 flex min-h-11 w-fit max-w-full items-center gap-3 rounded-lg"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/10 text-blue-100 transition-colors group-hover:bg-white/20">
+                    <EmailIcon />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-blue-100">Email</span>
+                    <span className="block break-words text-sm font-semibold text-white underline decoration-white/35 underline-offset-4 group-hover:decoration-white">
+                      {company.email}
+                    </span>
+                  </span>
+                </a>
                 <SocialLinks className="mt-5" />
               </div>
 

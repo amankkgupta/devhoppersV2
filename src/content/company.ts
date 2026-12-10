@@ -1,9 +1,6 @@
-const whatsappNumber = '+91 8581832737'
-
 export const company = {
   name: 'DevHoppers',
   email: 'contact@devhoppers.com',
-  whatsapp: { number: whatsappNumber, href: `https://wa.me/${whatsappNumber.replace(/\D/g, '')}` },
   tagline: 'Hop into smart solutions',
   description:
     'DevHoppers is a software company building websites, mobile apps, custom software, and digital products for modern businesses.',

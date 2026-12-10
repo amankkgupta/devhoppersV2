@@ -173,12 +173,6 @@ export function Footer() {
                 {company.email}
               </a>
             </li>
-            <li>
-              <a href={company.whatsapp.href} target="_blank" rel="noopener noreferrer" className="footer-link font-semibold text-ink">
-                WhatsApp {company.whatsapp.number}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
             <li>Location- {company.location}</li>
           </ul>
           <SocialLinks className="mt-4" />
