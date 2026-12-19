@@ -12,6 +12,15 @@ function EmailIcon() {
   )
 }
 
+function WhatsAppIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
+      <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 21l1.7-4.9a8.5 8.5 0 1 1 15.8-4.3Z" />
+      <path d="M9 8.1c-.8-.4-1.5.3-1.5 1.3 0 2.6 3.5 6.1 6.1 6.1 1 0 1.7-.7 1.3-1.5l-1.7-1-1 1c-1.5-.7-2.5-1.7-3.2-3.2l1-1-1-1.7Z" />
+    </svg>
+  )
+}
+
 export function Contact() {
   const [status, setStatus] = useState('')
 
@@ -70,6 +79,20 @@ export function Contact() {
                     <span className="block text-xs text-blue-100">Email</span>
                     <span className="block break-words text-sm font-semibold text-white underline decoration-white/35 underline-offset-4 group-hover:decoration-white">
                       {company.email}
+                    </span>
+                  </span>
+                </a>
+                <a
+                  href={company.whatsapp.href}
+                  className="group mt-3 flex min-h-11 w-fit max-w-full items-center gap-3 rounded-lg"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/10 text-blue-100 transition-colors group-hover:bg-white/20">
+                    <WhatsAppIcon />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-blue-100">WhatsApp</span>
+                    <span className="block text-sm font-semibold text-white underline decoration-white/35 underline-offset-4 group-hover:decoration-white">
+                      {company.whatsapp.number}
                     </span>
                   </span>
                 </a>

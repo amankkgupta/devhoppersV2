@@ -173,6 +173,11 @@ export function Footer() {
                 {company.email}
               </a>
             </li>
+            <li>
+              <a href={company.whatsapp.href} className="footer-link font-semibold text-ink">
+                WhatsApp {company.whatsapp.number}
+              </a>
+            </li>
             <li>Location- {company.location}</li>
           </ul>
           <SocialLinks className="mt-4" />

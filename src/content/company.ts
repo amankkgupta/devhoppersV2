@@ -1,6 +1,10 @@
 export const company = {
   name: 'DevHoppers',
   email: 'contact@devhoppers.com',
+  whatsapp: {
+    number: '+91 85818 32737',
+    href: 'https://wa.me/918581832737',
+  },
   tagline: 'Hop into smart solutions',
   description:
     'DevHoppers is a software company building websites, mobile apps, custom software, and digital products for modern businesses.',
